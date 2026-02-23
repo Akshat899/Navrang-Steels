@@ -43,7 +43,7 @@
   <div class="stories-grid">
 
     <!-- STORY 1 -->
-    <a href="story1.html" class="story-card">
+    <a href="stories1.html" class="story-card">
       <div class="story-image">
         <img src="res/story1.png" alt="Next-gen rolling mill">
       </div>
@@ -58,7 +58,7 @@
     </a>
 
     <!-- STORY 2 -->
-    <a href="story2.html" class="story-card">
+    <a href="stories2.html" class="story-card">
       <div class="story-image">
         <img src="res/story2.png" alt="Sustainability roadmap">
       </div>
@@ -73,7 +73,7 @@
     </a>
 
     <!-- STORY 3 -->
-    <a href="story3.html" class="story-card">
+    <a href="stories3.html" class="story-card">
       <div class="story-image">
         <img src="res/story3.png" alt="Global steel partnerships">
       </div>
@@ -88,7 +88,7 @@
     </a>
 
     <!-- STORY 4 -->
-    <a href="story4.html" class="story-card">
+    <a href="stories4.html" class="story-card">
       <div class="story-image">
         <img src="res/story4.png" alt="Steel exports growth India">
       </div>
@@ -103,7 +103,7 @@
     </a>
 
     <!-- STORY 5 -->
-    <a href="story5.html" class="story-card">
+    <a href="stories5.html" class="story-card">
       <div class="story-image">
         <img src="res/story5.png" alt="Infrastructure steel supply India">
       </div>
@@ -161,6 +161,36 @@
   </div>
 
 </footer>
+<script>document.addEventListener("DOMContentLoaded", () => {
+
+  const storyCards = document.querySelectorAll(".story-card");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("reveal");
+        observer.unobserve(entry.target); // animate once
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  storyCards.forEach((card, index) => {
+
+    // Stagger animation
+    card.style.transitionDelay = `${index * 0.08}s`;
+
+    observer.observe(card);
+
+    // If already in viewport on load → animate immediately
+    const rect = card.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      card.classList.add("reveal");
+    }
+  });
+
+});</script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -177,20 +177,5 @@ faqItems.forEach(item => {
   });
 
 });
-const storyCards = document.querySelectorAll(".story-card");
+/* STORIES PAGE ANIMATION (LOAD + SCROLL) */
 
-const storyObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const index = Array.from(storyCards).indexOf(entry.target);
-      entry.target.style.transitionDelay = `${index * 0.1}s`;
-      entry.target.classList.add("reveal");
-    }
-  });
-}, {
-  threshold: 0.2
-});
-
-storyCards.forEach(card => {
-  storyObserver.observe(card);
-});
