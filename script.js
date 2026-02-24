@@ -57,49 +57,13 @@ menuToggle.addEventListener("click", () => {
 });
 /* STORIES SCROLL REVEAL */
 
-const storiesSection = document.querySelector(".stories-section");
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      storiesSection.classList.add("reveal");
-    }
-  });
-}, {
-  threshold: 0.4
-});
-
-observer.observe(storiesSection);
+ 
 /* ABOUT SECTION SCROLL REVEAL */
 
-const aboutSection = document.querySelector(".about-section");
-
-const aboutObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      aboutSection.classList.add("reveal");
-    }
-  });
-}, {
-  threshold: 0.4
-});
-
-aboutObserver.observe(aboutSection);
+ 
 /* WHAT'S HAPPENING SCROLL REVEAL */
 
-const happeningSection = document.querySelector(".happening-section");
-
-const happeningObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      happeningSection.classList.add("reveal");
-    }
-  });
-}, {
-  threshold: 0.3
-});
-
-happeningObserver.observe(happeningSection);
+ 
 /* PRODUCTS SLIDER */
 const slides = document.querySelectorAll(".product-slide");
 const nextBtn = document.querySelector(".next-btn");
@@ -144,19 +108,10 @@ prevBtn.addEventListener("click", () => {
 });
 /* PROJECT SECTION SCROLL REVEAL */
 
-const projectSection = document.querySelector(".projects-section");
+ 
 
-const projectObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      projectSection.classList.add("reveal");
-    }
-  });
-}, {
-  threshold: 0.4
-});
 
-projectObserver.observe(projectSection);
+ 
 /* FAQ ACCORDION */
 
 const faqItems = document.querySelectorAll(".faq-item");
@@ -178,4 +133,68 @@ faqItems.forEach(item => {
 
 });
 /* STORIES PAGE ANIMATION (LOAD + SCROLL) */
+/* ================= GLOBAL SCROLL REVEAL (WITH REVERSE) ================= */
 
+const revealSections = document.querySelectorAll(
+  ".stories-section, .about-section, .happening-section, .projects-section"
+);
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add("reveal");
+    } else {
+      entry.target.classList.remove("reveal"); // <-- THIS enables reverse
+    }
+
+  });
+}, {
+  threshold: 0.35
+});
+
+revealSections.forEach(section => {
+  revealObserver.observe(section);
+});
+/* ================= STORY GRID REVEAL WITH REVERSE ================= */
+
+const storyCards = document.querySelectorAll(".story-card");
+
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add("reveal");
+    } else {
+      entry.target.classList.remove("reveal"); // reverse on scroll up
+    }
+
+  });
+}, {
+  threshold: 0.2
+});
+
+storyCards.forEach(card => {
+  cardObserver.observe(card);
+});
+/* ================= SINGLE STORY HERO REVEAL ================= */
+
+const storyHero = document.querySelector(".story-hero");
+
+if (storyHero) {
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add("reveal");
+      } else {
+        entry.target.classList.remove("reveal");
+      }
+
+    });
+  }, {
+    threshold: 0.3
+  });
+
+  heroObserver.observe(storyHero);
+}
