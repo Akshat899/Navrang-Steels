@@ -198,3 +198,36 @@ if (storyHero) {
 
   heroObserver.observe(storyHero);
 }
+/* ================= PROJECT IMAGE MODAL ================= */
+
+const projectLinks = document.querySelectorAll(".project-link");
+const projectModal = document.getElementById("projectModal");
+const modalImage = document.getElementById("modalImage");
+const modalClose = document.getElementById("modalClose");
+const modalBackdrop = document.querySelector(".modal-backdrop");
+
+projectLinks.forEach(link => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const imageSrc = link.getAttribute("data-image");
+    modalImage.src = imageSrc;
+
+    projectModal.classList.add("active");
+    document.body.style.overflow = "hidden"; // Prevent scroll
+  });
+});
+
+function closeModal() {
+  projectModal.classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+modalClose.addEventListener("click", closeModal);
+modalBackdrop.addEventListener("click", closeModal);
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeModal();
+  }
+});
